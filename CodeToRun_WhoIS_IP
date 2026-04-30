@@ -1,0 +1,34 @@
+import time
+from ipwhois import IPWhois
+
+# This reads your text file automatically
+try:
+    with open('/home/LISTof_IPs_goesHERE.txt', 'r') as f:
+        # This removes any invisible spaces or newlines
+        ips = [line.strip() for line in f if line.strip()]
+except FileNotFoundError:
+    print("Error: Make sure you have the full file path of your IP list in the code please...")
+    ips = []
+
+# Run the lookups
+for ip in ips:
+    try:
+        print(f"--- Checking {ip} ---")
+        obj = IPWhois(ip)
+        results = obj.lookup_rdap()
+        
+        # Pulling the most useful info
+        asn = results.get('asn_description', 'Unknown')
+        country = results.get('asn_country_code', '??')
+        
+        print(f"Owner: {asn}")
+        print(f"Location: {country}")
+        
+        #  Sleep so you don't get banned/blocked
+        # 10 - 12 seconds ?  , not sure what your situation is ,  Change to what you want #####
+        time.sleep(10) 
+        
+    except Exception as e:
+        print(f"Could not lookup {ip}: {e}")
+        #  SLeep if something goes wrong ### 
+        time.sleep(2)
